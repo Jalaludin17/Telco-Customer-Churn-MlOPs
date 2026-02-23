@@ -1,0 +1,60 @@
+>>data sete download link https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+>>first ceate a folder name it on project name 
+then copypaste these cammands in the terminal 
+
+>> for linux 
+mkdir -p \
+data/raw data/processed data/external \
+notebooks \
+src/{data,features,models,utils} \
+app \
+configs \
+scripts \
+tests \
+.github/workflows \
+docker \
+great_expectations \
+mlruns \
+artifacts
+
+>>for powershell use this instead
+mkdir data, data/raw, data/processed, data/external
+mkdir notebooks
+mkdir src, src/data, src/features, src/models, src/utils
+mkdir app
+mkdir configs
+mkdir scripts
+mkdir tests
+mkdir .github, .github/workflows
+mkdir docker
+mkdir great_expectations
+mkdir mlruns
+mkdir artifacts
+
+>>then make a requirements file for all dependencies 
+@"
+pandas
+numpy
+scikit-learn
+mlflow
+fastapi
+uvicorn
+pydantic
+python-dotenv
+joblib
+great-expectations
+pytest
+"@ | Set-Content requirements.txt
+
+>>we can also freeze the requirements.txt file 
+pip freeze > requirements-lock.txt
+
+>>To make virtual enviroment activate it and download all dependecies 
+python -m venv .venv
+.\.venv\Scripts\Activate
+pip install --upgrade pip
+uv pip install -r requirements.txt
+
+>>for jupyter notebook kernel 
+pip install ipykernel
+python -m ipykernel install --user --name=<project-name>
